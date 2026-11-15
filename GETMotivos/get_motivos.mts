@@ -1,4 +1,4 @@
-//Get
+//Ge
 import { METODOS_PERMITIDOS } from "./config/const.mts";
 import {
     responderError,
