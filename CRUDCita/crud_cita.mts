@@ -15,11 +15,6 @@ import { obtenerCitaPorId, obtenerTodasLasCitas } from "./services/getCitaServic
 import { extraerMensaje, obtenerIdMensaje, obtenerOperacion } from "./utils/mensajes.mts";
 import { mesFormat } from "./utils/dateFormater.mts";
 
-/**
- * Handler (controller) de la lambda CRUD de citas.
- * Solo resuelve el metodo HTTP, convierte el body al objeto requerido,
- * delega la logica de negocios en los servicios y arma la respuesta HTTP.
- */
 
 const revisionDeMetodo = (metodo: string): boolean => METODOS_PERMITIDOS.includes(metodo);
 

@@ -7,20 +7,11 @@ import { ErrorValidacion } from "./utils/errores.mts";
 import { obtenerIdMascota } from "./utils/parametros.mts";
 import {
     responderError,
-    respuestaCreada,
-    respuestaNoValido,
-    respuestaOk,
     respuestaProhibido
 } from "./utils/respuestas.mts";
 import type { RespuestaLambda } from "./utils/respuestas.mts";
 import { obtenerMascotaPorId, obtenerTodasLasMascotas } from "./services/getMascotaService.mts";
 
-/**
- * Handler (controller) de la lambda CRUD.
- * Solo resuelve el metodo HTTP, convierte el body al objeto requerido,
- * delega la logica de negocios en los servicios y arma la respuesta HTTP.
- * v
- */
 
 const revisionDeMetodo = (metodo: string): boolean => METODOS_PERMITIDOS.includes(metodo);
 

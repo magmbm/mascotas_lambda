@@ -7,11 +7,6 @@ import {
 } from "./utils/respuestas.mts";
 import { obtenerCitaPorId, obtenerTodasLasCitas } from "./services/getCitaService.mts";
 
-/**
- * Handler (controller) de la lambda de solo lectura de citas.
- * Solo acepta GET: con el header 'id_cita' devuelve una cita,
- * sin el header devuelve el listado completo.
- */
 
 const revisionDeMetodo = (metodo: string): boolean => METODOS_PERMITIDOS.includes(metodo);
 
