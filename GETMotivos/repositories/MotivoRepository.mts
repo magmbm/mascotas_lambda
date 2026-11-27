@@ -26,7 +26,6 @@ export class MotivoRepository {
     /** Lista todas los motivos de la tabla. */
     public async findAll(): Promise<Motivo[]> {
         const res = await pool.query(QUERY_OBTENER_TODOS);
-        console.log(res.rows);
         return res.rows as Motivo[];
     }
 }
