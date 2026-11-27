@@ -31,7 +31,7 @@ export class CitaRepository {
     public async save(cita: CitaInsert): Promise<Cita> {
         const res = await pool.query(QUERY_INSERTAR, [
             cita.fecha_hora_cita,
-            cita.motivo_cita,
+            cita.fk_motivo,
             cita.nombre_mascota,
             cita.especie_mascota,
             cita.fk_owner,

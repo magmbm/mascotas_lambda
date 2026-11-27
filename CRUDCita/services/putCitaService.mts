@@ -13,7 +13,7 @@ const REGLAS: [keyof CitaUpdate, (valor: unknown) => boolean, string][] = [
         (valor) => typeof valor === "string" && !Number.isNaN(Date.parse(valor)),
         "El campo 'fecha_hora_cita' debe ser una fecha valida (ISO 8601)"
     ],
-    ["motivo_cita", (valor) => typeof valor === "string", "El campo 'motivo_cita' debe ser un texto"],
+    ["fk_motivo", (valor) => typeof valor === "number", "El campo 'fk_motivo' debe ser un numero entero"],
     ["nombre_mascota", (valor) => typeof valor === "string", "El campo 'nombre_mascota' debe ser un texto"],
     ["especie_mascota", (valor) => typeof valor === "string", "El campo 'especie_mascota' debe ser un texto"],
     ["fk_owner", (valor) => typeof valor === "number" && Number.isInteger(valor), "El campo 'fk_owner' debe ser un numero entero"],

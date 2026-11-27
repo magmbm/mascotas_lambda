@@ -2,7 +2,7 @@ export type Cita = {
     id_cita: number,
     created_at: string,
     fecha_hora_cita: string,
-    fk_motivo: Motivo,
+    fk_motivo: number,
     nombre_mascota: string,
     especie_mascota: string,
     fk_owner: number,
