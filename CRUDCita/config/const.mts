@@ -33,7 +33,7 @@ export const TABLA_CITAS = "citas";
 // id_cita y created_at los genera la base de datos.
 export const COLUMNAS_CITA = [
     "fecha_hora_cita",
-    "motivo_cita",
+    "fk_motivo",
     "nombre_mascota",
     "especie_mascota",
     "fk_owner",

@@ -9,6 +9,7 @@ on:
       - 'CRUDCita/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.github/workflows/deploy-crud-cita.yml'
   workflow_dispatch:
 
 jobs:
@@ -50,6 +51,13 @@ jobs:
 
           # El handler debe quedar en la raíz del zip
           test -f dist/crud_cita.mjs
+
+      - name: Verificar que el bundle contiene el cambio
+        run: |
+          echo "Commit desplegado: $GITHUB_SHA"
+          grep -q '"fk_motivo"' dist/config/const.mjs
+          ! grep -q '"motivo_cita"' dist/config/const.mjs
+          grep -q 'fk_motivo' dist/services/postCitaService.mjs
 
       - name: Dejar solo dependencias de producción
         run: npm prune --omit=dev
