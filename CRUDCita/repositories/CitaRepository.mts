@@ -23,6 +23,7 @@ const QUERY_ELIMINAR = `
 
 /*
 
+
  * Repositorio por entidad: es el unico lugar donde se conoce el SQL
  * de la tabla citas. Es reutilizable por cualquier servicio.
  */
