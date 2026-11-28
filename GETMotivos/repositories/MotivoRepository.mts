@@ -7,7 +7,7 @@ const QUERY_OBTENER_POR_ID = `
 `;
 
 const QUERY_OBTENER_TODOS = `
-    SELECT id_motivo FROM ${TABLA_MOTIVOS};
+    SELECT * FROM ${TABLA_MOTIVOS};
 `;
 
 
