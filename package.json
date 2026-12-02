@@ -11,6 +11,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1183.0",
+    "@aws-sdk/lib-dynamodb": "^3.1183.0",
     "nodemailer": "^10.2.1",
     "pg": "^8.23.0"
   },
