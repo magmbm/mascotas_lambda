@@ -29,7 +29,6 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      # Se compila POSTLogs directamente: tsconfig.build.json está
       # configurado para CRUDMascota y no emite post_logs.mjs.
       - name: Compilar TypeScript
         run: |
