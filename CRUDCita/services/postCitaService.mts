@@ -3,10 +3,6 @@ import { citaRepository } from "../repositories/CitaRepository.mts";
 import type { Cita, CitaInsert, Motivo } from "../utils/types.mts";
 import { ErrorValidacion } from "../utils/errores.mts";
 
-/**
- * Reglas de tipo por campo de la cita.
- * Cada regla es [campo, predicado de validez, mensaje de error].
- */
 const REGLAS: [keyof CitaInsert, (valor: unknown) => boolean, string][] = [
     [
         "fecha_hora_cita",
@@ -20,10 +16,6 @@ const REGLAS: [keyof CitaInsert, (valor: unknown) => boolean, string][] = [
     ["fk_vet", (valor) => typeof valor === "number" && Number.isInteger(valor), "El campo 'fk_vet' debe ser un numero entero"]
 ];
 
-/**
- * Validacion de la carga util de una cita.
- * Lanza ErrorValidacion cuando la data no cumple las reglas del negocio.
- */
 const validarCita = (cita: CitaInsert): void => {
     if (!cita || typeof cita !== "object" || Array.isArray(cita)) {
         throw new ErrorValidacion(
