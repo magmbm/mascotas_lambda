@@ -12,5 +12,6 @@
     "resolveJsonModule": true,
     "types": ["node", "pg"]
   },
-  "include": ["CRUDMascota/**/*.mts", "CRUDCita/**/*.mts", "GETCitas/**/*.mts", "Cognito_sync/**/*.mts", "CRUDUsuarios/**/*.mts", "POSTLogs/**/*.mts", "POSTPagos/**/*.mts"]
+  "include": ["CRUDMascota/**/*.mts", "CRUDCita/**/*.mts", "GETCitas/**/*.mts", "Cognito_sync/**/*.mts", 
+              "CRUDUsuarios/**/*.mts", "POSTLogs/**/*.mts", "POSTPagos/**/*.mts"]
 }

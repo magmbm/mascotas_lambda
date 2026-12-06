@@ -29,13 +29,13 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      # configurado para CRUDMascota y no emite post_logs.mjs.
+      # configurado para CRUDMascota y no emite post_pagos.mjs.
       - name: Compilar TypeScript
         run: |
           rm -rf dist
           npx tsc --ignoreConfig POSTPagos/post_pagos.mts \
             --outDir dist \
-            --rootDir POSTLogs \
+            --rootDir POSTPagos \
             --target ES2022 \
             --lib ES2022 \
             --module nodenext \
@@ -49,7 +49,7 @@ jobs:
             --types node
 
           # El handler debe quedar en la raíz del zip
-          test -f dist/post_logs.mjs
+          test -f dist/post_pagos.mjs
 
       - name: Dejar solo dependencias de producción
         run: npm prune --omit=dev
@@ -95,5 +95,5 @@ jobs:
 
           aws lambda update-function-configuration \
             --function-name post_pagos \
-            --handler post_logs.handler \
+            --handler post_pagos.handler \
             --region "$AWS_DEFAULT_REGION"
