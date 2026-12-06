@@ -10,7 +10,7 @@ import { ErrorValidacion } from "../utils/errores.mts";
 const REGLAS: [keyof Pago, (valor: unknown) => boolean, string][] = [
     ["origen", (valor) => typeof valor === "string", "El campo 'origen' debe ser un texto"],
     ["fecha", (valor) => typeof valor === "string", "El campo 'fecha' debe ser un texto"],
-    ["monto", (valor) => typeof valor === "string", "El campo 'int' debe ser un numero"],
+    ["monto", (valor) => typeof valor === "number", "El campo 'monto' debe ser un numero"],
     ["id_pago", (valor) => typeof valor === "string", "El campo 'id_pago' debe ser un string"],
 ];
 
