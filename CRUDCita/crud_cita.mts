@@ -42,7 +42,7 @@ const procesarMensaje = async (mensaje: any): Promise<unknown> => {
                     to: 'mag.burdiles@duocuc.cl',
                     subject: `Cita agendada para ${mascota}`,
                     html: `<h1>Cita Veterinaria</h1><p>` + 
-                    `Este ${fecha} de ${mesFormat(mes)} a las ${hora}hrs tendrá su cita para ${mensaje.fk_motivo ?? mensaje.motivo_cita}</p>,`
+                    `Este ${fecha} de ${mesFormat(mes)} a las ${hora}hrs tendrá su cita para ${mensaje.motivo ?? "N/A"}</p>,`
                 })
             }
             return result;

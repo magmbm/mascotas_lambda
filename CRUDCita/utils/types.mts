@@ -15,7 +15,8 @@ export type CitaInsert = {
     nombre_mascota: string,
     especie_mascota: string,
     fk_owner: number,
-    fk_vet : number
+    fk_vet : number,
+    motivo: string
 }
 
 export type Motivo = {
