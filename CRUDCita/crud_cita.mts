@@ -45,7 +45,7 @@ const procesarMensaje = async (mensaje: any): Promise<unknown> => {
                     `Este ${fecha} de ${mesFormat(mes)} a las ${hora}hrs tendrá su cita para ${mensaje.motivo ?? "N/A"}</p>,`
                 })
             }
-            return mensaje;
+            return result;
 
         case "PUT": {
             const id = obtenerIdMensaje(mensaje);
@@ -183,7 +183,7 @@ export const handler = async (event: any): Promise<unknown> => {
                 const cita: CitaInsert = body;
                 const citaCreada = await registrarCita(cita);
 
-                return citaCreada;
+                return body;
             }
             case "PUT": {
                 const cambios: CitaUpdate = body;
