@@ -183,7 +183,7 @@ export const handler = async (event: any): Promise<unknown> => {
                 const cita: CitaInsert = body;
                 const citaCreada = await registrarCita(cita);
 
-                return body;
+                return citaCreada;
             }
             case "PUT": {
                 const cambios: CitaUpdate = body;

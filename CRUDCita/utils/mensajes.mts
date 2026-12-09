@@ -22,7 +22,7 @@ const ALIAS_CAMPOS: Record<string, string> = {
     fechaHora: "fecha_hora_cita",
     fechaHoraCita: "fecha_hora_cita",
     fecha_hora: "fecha_hora_cita",
-    motivo: "motivo_cita",
+    motivo: "motivo",
     motivoCita: "motivo_cita",
     nombre: "nombre_mascota",
     nombreMascota: "nombre_mascota",

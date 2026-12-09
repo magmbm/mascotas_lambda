@@ -13,7 +13,8 @@ const REGLAS: [keyof CitaInsert, (valor: unknown) => boolean, string][] = [
     ["nombre_mascota", (valor) => typeof valor === "string", "El campo 'nombre_mascota' debe ser un texto"],
     ["especie_mascota", (valor) => typeof valor === "string", "El campo 'especie_mascota' debe ser un texto"],
     ["fk_owner", (valor) => typeof valor === "number" && Number.isInteger(valor), "El campo 'fk_owner' debe ser un numero entero"],
-    ["fk_vet", (valor) => typeof valor === "number" && Number.isInteger(valor), "El campo 'fk_vet' debe ser un numero entero"]
+    ["fk_vet", (valor) => typeof valor === "number" && Number.isInteger(valor), "El campo 'fk_vet' debe ser un numero entero"],
+    ["motivo", (valor) => typeof valor === "string", "El campo 'motivo' debe ser un texto"],
 ];
 
 const validarCita = (cita: CitaInsert): void => {
