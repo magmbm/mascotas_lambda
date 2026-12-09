@@ -26,3 +26,7 @@ export const obtenerCitaPorId = async (id: number): Promise<Cita> => {
 export const obtenerTodasLasCitas = async (): Promise<Cita[]> => {
     return citaRepository.findAll();
 };
+
+export const obtenerCitaPorVet= async(id_vet : number): Promise<Cita[]> => {
+    return citaRepository.findByVet(id_vet);
+}

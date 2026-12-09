@@ -5,7 +5,7 @@ import {
     respuestaNoValido,
     respuestaProhibido
 } from "./utils/respuestas.mts";
-import { obtenerCitaPorId, obtenerTodasLasCitas } from "./services/getCitaService.mts";
+import { obtenerCitaPorId, obtenerCitaPorVet, obtenerTodasLasCitas } from "./services/getCitaService.mts";
 
 /**
  * Handler (controller) de la lambda de solo lectura de citas.
@@ -34,6 +34,11 @@ export const handler = async (event: any): Promise<unknown> => {
 
                 if (id !== undefined) {
                     return await obtenerCitaPorId(id);
+                }
+
+                if (headers.fk_vet!= null || headers.fk_vet!= undefined) {
+                    const fk_vet= headers.fk_vet;
+                    return obtenerCitaPorVet(fk_vet);
                 }
 
                 return await obtenerTodasLasCitas();

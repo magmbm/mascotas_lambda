@@ -17,6 +17,12 @@ const QUERY_OBTENER_TODOS = `
     ON ${TABLA_CITAS}.fk_motivo = ${TABLA_MOTIVOS}.id_motivo;
 `;
 
+const QUERY_OBTENER_BY_VET = `
+    SELECT ${CAMPOS_QUERY} FROM ${TABLA_CITAS} INNER JOIN motivos 
+    ON ${TABLA_CITAS}.fk_motivo = ${TABLA_MOTIVOS}.id_motivo 
+    WHERE fk_vet = $1;
+`;
+
 /**
  * Repositorio de solo lectura para la tabla citas.
  * Es el unico lugar donde se conoce el SQL de la entidad.
@@ -33,6 +39,12 @@ export class CitaRepository {
     /** Lista todas las citas de la tabla. */
     public async findAll(): Promise<Cita[]> {
         const res = await pool.query(QUERY_OBTENER_TODOS);
+        console.log(res.rows);
+        return res.rows as Cita[];
+    }
+
+    public async findByVet(id_vet : number): Promise<Cita[]> {
+        const res = await pool.query(QUERY_OBTENER_BY_VET, [id_vet]);
         console.log(res.rows);
         return res.rows as Cita[];
     }
